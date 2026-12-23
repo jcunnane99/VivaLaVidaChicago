@@ -492,6 +492,95 @@
         white-space: normal;
       }
     }
+
+    /* Subtle concert-light accents; no changes to the page layout. */
+    .section-heading h2,
+    .panel h2,
+    .booking h2 {
+      position: relative;
+    }
+
+    .section-heading h2::after,
+    .panel h2::after,
+    .booking h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 84px;
+      height: 3px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--pink) 58%, var(--yellow));
+      box-shadow: 0 0 13px rgba(53, 167, 255, 0.35), 0 0 10px rgba(255, 79, 163, 0.22);
+      pointer-events: none;
+    }
+
+    .panel h2::after {
+      bottom: -8px;
+    }
+
+    .booking h2::after {
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -9px;
+    }
+
+    .button {
+      background: linear-gradient(120deg, #35a7ff, #78e8ff);
+      box-shadow: 0 10px 28px rgba(53, 167, 255, 0.30);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(108, 200, 255, 0.37);
+      box-shadow: 0 0 14px rgba(53, 167, 255, 0.09);
+    }
+
+    .actions .button.secondary:nth-child(2) {
+      border-color: rgba(255, 79, 163, 0.67);
+      box-shadow: 0 0 20px rgba(255, 79, 163, 0.15);
+    }
+
+    .actions .button.secondary:nth-child(3) {
+      border-color: rgba(255, 216, 74, 0.64);
+      box-shadow: 0 0 20px rgba(255, 216, 74, 0.12);
+    }
+
+    .show-card .button.secondary[href*="eventim.us"] {
+      border-color: rgba(255, 216, 74, 0.65);
+      box-shadow: 0 0 16px rgba(255, 216, 74, 0.12);
+    }
+
+    .button:hover {
+      box-shadow: 0 0 24px rgba(53, 167, 255, 0.32);
+    }
+
+    .actions .button.secondary:nth-child(2):hover {
+      box-shadow: 0 0 24px rgba(255, 79, 163, 0.28);
+    }
+
+    .actions .button.secondary:nth-child(3):hover,
+    .show-card .button.secondary[href*="eventim.us"]:hover {
+      box-shadow: 0 0 24px rgba(255, 216, 74, 0.24);
+    }
+
+    .button:focus-visible,
+    .nav-links a:focus-visible,
+    .social-link:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .date-box {
+      background: linear-gradient(135deg, rgba(53, 167, 255, 0.16), rgba(255, 79, 163, 0.15) 60%, rgba(255, 216, 74, 0.13));
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button, .social-link { transition: none; }
+      .button:hover, .social-link:hover { transform: none; }
+    }
   </style>
 </head>
 
